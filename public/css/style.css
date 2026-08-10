@@ -1,0 +1,489 @@
+/* ==========================================================================
+   SENTIMENT AI Service — CSS Design System & Stylesheet
+   디자인 키워드: EDITORIAL, BOLD, MINIMAL, PLAYFUL, PINK, NAVY, TYPOGRAPHY
+   ========================================================================== */
+
+/* 1. CSS 변수 (Color Tokens & Theme) */
+:root {
+  --navy: #223055;
+  --pink: #ffb7ca;
+  --ink: #000000;
+  --paper: #f7f3ef;
+  --white: #ffffff;
+  --line: #000000;
+  --muted: #6d6d6d;
+
+  --sentiment-positive: #2e7d32;
+  --sentiment-negative: #c62828;
+  --sentiment-neutral: #1565c0;
+
+  --font-family-heading: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-family-body: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --border-thin: 1px solid var(--line);
+  --border-thick: 2px solid var(--line);
+}
+
+/* 2. CSS Reset & Box Sizing */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-family-body);
+  background-color: var(--paper);
+  color: var(--ink);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden; /* 가로 스크롤 완전 방지 */
+}
+
+/* 접근성: 화면 읽기 전용 클래스 */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 3. Header (상단 진한 네이비 헤더) */
+.site-header {
+  background-color: var(--navy);
+  color: var(--white);
+  padding: 1.25rem 2rem;
+  border-bottom: var(--border-thick);
+}
+
+.header-container {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand-logo {
+  font-family: var(--font-family-heading);
+  font-size: 1.75rem;
+  font-weight: 900;
+  letter-spacing: 0.15em;
+  color: var(--white);
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.site-nav .nav-list {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-link {
+  font-family: var(--font-family-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--white);
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.nav-link:hover {
+  opacity: 0.8;
+}
+
+.nav-link.nav-disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* 4. Hero Section (밝은 핑크 메인 레거시 헤더) */
+.hero-section {
+  background-color: var(--pink);
+  border-bottom: var(--border-thick);
+  padding: 4rem 2rem 5rem;
+}
+
+.hero-container {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+/* 에디토리얼 대형 타이포그래피 */
+.hero-title {
+  font-family: var(--font-family-heading);
+  font-size: clamp(3.5rem, 8vw, 7.5rem);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-transform: uppercase;
+  user-select: none;
+}
+
+/* 입력 폼 스타일링 */
+.analysis-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.text-input {
+  width: 100%;
+  padding: 1.25rem;
+  font-family: var(--font-family-body);
+  font-size: 1.1rem;
+  color: var(--ink);
+  background-color: var(--white);
+  border: var(--border-thick);
+  border-radius: 0; /* 각진 미니멀 디자인 */
+  resize: vertical;
+  min-height: 160px;
+  outline: none;
+  box-shadow: 4px 4px 0px var(--ink);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.text-input:focus {
+  box-shadow: 6px 6px 0px var(--ink);
+  border-color: var(--navy);
+}
+
+.text-input::placeholder {
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.input-meta {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.char-counter {
+  font-family: var(--font-family-heading);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* 버튼 스타일링 */
+.button-wrapper {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.submit-btn {
+  font-family: var(--font-family-heading);
+  font-size: 1.25rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  color: var(--white);
+  background-color: var(--ink);
+  border: var(--border-thick);
+  padding: 1rem 2.5rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  box-shadow: 4px 4px 0px var(--navy);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.submit-btn:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px var(--navy);
+  background-color: var(--navy);
+}
+
+.submit-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px var(--navy);
+}
+
+.submit-btn:disabled {
+  background-color: var(--muted);
+  border-color: var(--muted);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.btn-arrow {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+/* 5. Result Section (결과 및 에러 영역) */
+.result-section {
+  padding: 4rem 2rem;
+  background-color: var(--paper);
+  flex: 1;
+}
+
+.result-container {
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.result-header-row {
+  margin-bottom: 2rem;
+}
+
+.result-title {
+  font-family: var(--font-family-heading);
+  font-size: 2.25rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+
+.section-divider {
+  width: 100%;
+  height: 2px;
+  background-color: var(--ink);
+}
+
+/* 기본 대기 카드 */
+.placeholder-card {
+  background-color: var(--white);
+  border: var(--border-thick);
+  padding: 3rem 2rem;
+  text-align: center;
+  box-shadow: 4px 4px 0px var(--ink);
+}
+
+.placeholder-text {
+  font-size: 1.1rem;
+  color: var(--muted);
+}
+
+/* 성공 결과 그리드 (3열 카드) */
+.result-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 2fr;
+  gap: 1.5rem;
+}
+
+.result-card {
+  background-color: var(--white);
+  border: var(--border-thick);
+  padding: 2rem;
+  box-shadow: 4px 4px 0px var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.card-label {
+  font-family: var(--font-family-heading);
+  font-size: 0.875rem;
+  font-weight: 900;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--paper);
+  padding-bottom: 0.5rem;
+}
+
+.card-value {
+  font-family: var(--font-family-heading);
+  font-size: 2.5rem;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+/* 감정별 색상 스타일 */
+.sentiment-positive { color: var(--sentiment-positive); }
+.sentiment-negative { color: var(--sentiment-negative); }
+.sentiment-neutral { color: var(--sentiment-neutral); }
+
+.reason-text {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+/* 데이터 저장 상태 배지 */
+.save-badge {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 4px;
+}
+
+.save-badge.success {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+  border: 1px solid #a5d6a7;
+}
+
+.save-badge.warning {
+  background-color: #fff3e0;
+  color: #e65100;
+  border: 1px solid #ffe0b2;
+}
+
+/* 에러 UI 카드 */
+.error-card {
+  background-color: #ffebee;
+  border: var(--border-thick);
+  border-color: var(--sentiment-negative);
+  padding: 2.5rem 2rem;
+  box-shadow: 4px 4px 0px var(--sentiment-negative);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.error-title {
+  font-family: var(--font-family-heading);
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--sentiment-negative);
+  letter-spacing: 0.05em;
+}
+
+.error-message {
+  font-size: 1.1rem;
+  color: var(--ink);
+}
+
+.retry-btn {
+  align-self: flex-start;
+  font-family: var(--font-family-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--white);
+  background-color: var(--sentiment-negative);
+  border: none;
+  padding: 0.75rem 1.5rem;
+  cursor: pointer;
+  margin-top: 0.5rem;
+}
+
+.retry-btn:hover {
+  opacity: 0.9;
+}
+
+/* 6. Footer (하단 푸터) */
+.site-footer {
+  background-color: var(--navy);
+  color: var(--white);
+  padding: 2rem;
+  border-top: var(--border-thick);
+  text-align: center;
+}
+
+.footer-container .copyright {
+  font-size: 0.875rem;
+  opacity: 0.8;
+}
+
+/* ==========================================================================
+   7. Responsive Design (반응형 미디어 쿼리)
+   ========================================================================== */
+
+/* 태블릿 (1024px 이하) */
+@media (max-width: 1024px) {
+  .hero-container {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .hero-title {
+    font-size: clamp(3rem, 10vw, 5.5rem);
+  }
+
+  .result-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .result-card.reason-card {
+    grid-column: span 2;
+  }
+}
+
+/* 모바일 (768px 이하) */
+@media (max-width: 768px) {
+  .site-header {
+    padding: 1rem;
+  }
+
+  .header-container {
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: flex-start;
+  }
+
+  .site-nav .nav-list {
+    gap: 1rem;
+  }
+
+  .hero-section {
+    padding: 2.5rem 1rem 3.5rem;
+  }
+
+  .hero-title {
+    font-size: 3rem;
+    line-height: 0.95;
+  }
+
+  .result-section {
+    padding: 2.5rem 1rem;
+  }
+
+  .result-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .result-card.reason-card {
+    grid-column: span 1;
+  }
+
+  .submit-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* 초소형 모바일 (390px 이하) */
+@media (max-width: 390px) {
+  .brand-logo {
+    font-size: 1.4rem;
+  }
+
+  .hero-title {
+    font-size: 2.4rem;
+  }
+
+  .card-value {
+    font-size: 2rem;
+  }
+}

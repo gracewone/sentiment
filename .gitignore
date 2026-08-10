@@ -1,0 +1,22 @@
+# 의존성 패키지 폴더
+node_modules/
+
+# 환경 변수 파일 (API Key 및 민감 정보 커밋 방지 - 보안 필수)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+**/.env
+**/.env.local
+
+# Vercel 로컬 빌드 및 캐시 폴더
+.vercel/
+
+# OS 및 에디터 임시 파일
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+

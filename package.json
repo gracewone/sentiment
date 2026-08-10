@@ -1,0 +1,23 @@
+{
+  "name": "sentiment-service",
+  "version": "1.0.0",
+  "description": "사용자가 입력한 문장을 AI로 감성 분석하고 결과를 제공하는 웹 서비스",
+  "main": "api/analyze.js",
+  "scripts": {
+    "start": "node api/analyze.js",
+    "dev": "node api/analyze.js"
+  },
+  "keywords": [
+    "sentiment",
+    "openai",
+    "supabase",
+    "vercel"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.0",
+    "dotenv": "^16.4.5",
+    "openai": "^4.55.0"
+  }
+}
